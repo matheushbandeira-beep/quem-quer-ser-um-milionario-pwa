@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quem quer ser um milionário?</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 100%;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+            text-align: center;
+        }
+        h3 {
+            font-size: 18px;
+        }
+        button {
+            display: block;
+            margin: 10px 0;
+            padding: 12px;
+            width: 100%;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            background: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #result {
+            font-weight: bold;
+            margin-top: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Quem quer ser um milionário?</h2>
+    <div id="game"></div>
+    <div id="result"></div>
+</div>
+
+<script>
+const perguntas = [
+    {
+        texto: "1. Selecione onde investir R$ 8.000,00",
+        opcoes: [
+            { texto: "IPCA + 7,76% aa / início 2026 / fim 2045", pontos: 85297.82 },
+            { texto: "Tesouro Selic + 0,11% aa / início 2026 / fim 2045", pontos: 58150.09 },
+            { texto: "CDB 104% do CDI / início 2026 / fim 2045", pontos: 60532.39 }
+        ]
+    },
+    {
+        texto: "2. Selecione onde investir R$ 14.000,00",
+        opcoes: [
+            { texto: "LCI 94% CDI / início 2027 / fim 2045", pontos: 88664.73 },
+            { texto: "CDB 114% do CDI / início 2027 / fim 2045", pontos: 111086.94 },
+            { texto: "Tesouro préfixado 11% aa / início 2027 / fim 2045", pontos: 101686.81 }
+        ]
+    },
+    {
+        texto: "3. Selecione onde investir R$ 18.000,00",
+        opcoes: [
+            { texto: "LCI 94% CDI / início 2028 / fim 2045", pontos: 100823.86 },
+            { texto: "IPCA + 7,5% aa / início 2028 / fim 2045", pontos: 171024.88 },
+            { texto: "Tesouro préfixado 13% aa / início 2028 / fim 2045", pontos: 140771.3 }
+        ]
+    },
+    {
+        texto: "4. Selecione onde investir R$ 24.000,00",
+        opcoes: [
+            { texto: "LCI 96% CDI / início 2029 / fim 2045", pontos: 122803.08 },
+            { texto: "IPCA + 4,8% aa / início 2029 / fim 2045", pontos: 96879.43 },
+            { texto: "CDB 114% do CDI / início 2029 / fim 2045", pontos: 142818.06 }
+        ]
+    },
+    {
+        texto: "5. Selecione onde investir R$ 28.000,00",
+        opcoes: [
+            { texto: "LCI 98% CDI / início 2030 / fim 2045", pontos: 130227.88 },
+            { texto: "IPCA + 4,8% aa / início 2030 / fim 2045", pontos: 127961.00 },
+            { texto: "CDB 112% do CDI / início 2030 / fim 2045", pontos: 140351.12 }
+        ]
+    },
+    {
+        texto: "6. Selecione onde investir R$ 35.000,00",
+        opcoes: [
+            { texto: "LCI 102% CDI / início 2031 / fim 2045", pontos: 151302.47 },
+            { texto: "IPCA + 5% aa / início 2031 / fim 2045", pontos: 157544.52 },
+            { texto: "Tesouro préfixado 14% aa / início 2031 / fim 2045", pontos: 217603.65 }
+        ]
+    },
+    {
+        texto: "7. Selecione onde investir R$ 42.000,00",
+        opcoes: [
+            { texto: "LCI 122% CDI / início 2032 / fim 2045", pontos: 235017.46 },
+            { texto: "IPCA + 5% aa / início 2032 / fim 2045", pontos: 196890.13 },
+            { texto: "Tesouro préfixado 13% aa / início 2032 / fim 2045", pontos: 191996.42 }
+        ]
+    }
+];
+
+let etapa = 0;
+let pontuacao = 0;
+
+function formatarMoeda(valor) {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+}
+
+function mostrarPergunta() {
+    const gameDiv = document.getElementById("game");
+    gameDiv.innerHTML = "";
+    if (etapa < perguntas.length) {
+        const pergunta = perguntas[etapa];
+        const titulo = document.createElement("h3");
+        titulo.textContent = pergunta.texto;
+        gameDiv.appendChild(titulo);
+
+        pergunta.opcoes.forEach(opcao => {
+            const botao = document.createElement("button");
+            botao.textContent = opcao.texto;
+            botao.onclick = () => {
+                pontuacao += opcao.pontos;
+                etapa++;
+                mostrarPergunta();
+            };
+            gameDiv.appendChild(botao);
+        });
+    } else {
+        const resultado = document.getElementById("result");
+        const valorFinal = formatarMoeda(pontuacao);
+        let mensagem = pontuacao >= 1000000 ? "Parabéns, você se tornou um milionário!" : "Não foi dessa vez, aguarde mais um pouco pra se tornar um milionário";
+        resultado.innerHTML = `Resultado final: <strong>${valorFinal}</strong><br>${mensagem}`;
+    }
+}
+
+mostrarPergunta();
+</script>
+</body>
+</html>
